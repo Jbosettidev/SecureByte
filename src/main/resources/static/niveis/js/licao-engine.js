@@ -48,12 +48,25 @@ if (!lessonId) {
 // ============================================================
 // DESPACHO PRINCIPAL — um "case" por tipo de step
 // ============================================================
+function escaparConteudo(valor) {
+    if (typeof valor === "string") {
+        return valor.replace(/[&<>"']/g, (caractere) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        })[caractere]);
+    }
+    if (Array.isArray(valor)) return valor.map(escaparConteudo);
+    if (valor && typeof valor === "object") {
+        return Object.fromEntries(Object.entries(valor).map(([chave, item]) => [chave, escaparConteudo(item)]));
+    }
+    return valor;
+}
+
 function renderStep(step) {
     areaEl.innerHTML = "";
     atualizarBarra();
     atualizarBotaoVoltar();
 
-    const conteudo = JSON.parse(typeof step.conteudoJson === "string" ? step.conteudoJson : JSON.stringify(step.conteudoJson));
+    const conteudo = escaparConteudo(JSON.parse(typeof step.conteudoJson === "string" ? step.conteudoJson : JSON.stringify(step.conteudoJson)));
 
     switch (step.tipo) {
         case "ABERTURA": renderAbertura(conteudo); break;
@@ -584,14 +597,11 @@ function avancarOuFinalizar(destino) {
 // Grava o resultado uma única vez, mesmo se a pessoa voltar e reabrir o resumo.
 function salvarProgresso() {
     if (estado.salvando) return;
-    const usuarioId = localStorage.getItem("userId") || 1;
-
-    estado.salvando = fetch(`/api/progress?usuarioId=${usuarioId}`, {
+    estado.salvando = fetch("/api/progress", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             lessonId: Number(lessonId),
-            xpGanho: estado.pontosGanhos,
             totalAcertos: estado.pontosGanhos,
             totalPerguntas: estado.pontosMaximos
         })

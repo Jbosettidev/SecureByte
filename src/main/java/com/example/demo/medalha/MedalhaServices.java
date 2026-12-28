@@ -1,10 +1,10 @@
 package com.example.demo.medalha;
 
-import com.example.demo.excessoes.ResourceNotFoundException;
-import com.example.demo.ofensiva.OfensivaService;
-import com.example.demo.user.UserLessonProgress;
-import com.example.demo.user.UserLessonProgressRepository;
-import com.example.demo.user.UsuarioRepository;
+import com.example.demo.exception.ResourceNotFoundException;
+import com.example.demo.usuario.ofensiva.OfensivaService;
+import com.example.demo.progresso.UserLessonProgress;
+import com.example.demo.progresso.UserLessonProgressRepository;
+import com.example.demo.usuario.UsuarioRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -70,6 +70,7 @@ public class MedalhaServices {
     }
 
     public Medalha criar(Medalha medalha) {
+        medalha.setId(null);
         return medalhaRepository.save(medalha);
     }
 

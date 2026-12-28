@@ -2,24 +2,19 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
-
+      dockerfile: Dockerfile.prod
     container_name: ti-ifsc-app
-
     ports:
       - "8080:8080"
-
     environment:
-      SPRING_DATASOURCE_URL: ${DB_URL}
-      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
-
-    volumes:
-      - .:/app
-      - maven-cache:/root/.m2
-
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SUPABASE_STORAGE_ENDPOINT: ${SUPABASE_STORAGE_ENDPOINT}
+      SUPABASE_STORAGE_REGION: ${SUPABASE_STORAGE_REGION:-us-east-1}
+      SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET}
+      SUPABASE_STORAGE_ACCESS_KEY: ${SUPABASE_STORAGE_ACCESS_KEY}
+      SUPABASE_STORAGE_SECRET_KEY: ${SUPABASE_STORAGE_SECRET_KEY}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
     restart: unless-stopped
-
-volumes:
-  maven-cache:

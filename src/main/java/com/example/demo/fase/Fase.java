@@ -1,7 +1,8 @@
 package com.example.demo.fase;
 
 import com.example.demo.quiz.Quiz;
-import jakarta.persistence.*;
+import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.Getter;
@@ -20,6 +21,7 @@ public class Fase {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
     @CreationTimestamp

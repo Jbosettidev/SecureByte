@@ -1,6 +1,6 @@
 package com.example.demo.fase;
 
-import com.example.demo.excessoes.ResourceNotFoundException;
+import com.example.demo.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;

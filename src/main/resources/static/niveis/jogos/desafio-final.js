@@ -2,15 +2,14 @@
 //
 // Como funciona:
 //  - o nível do jogo vem do nome do arquivo (nivel2.html = nível 2);
-//  - GET /api/levels?usuarioId= devolve os níveis; a lição com desafioFinal = true é onde o resultado é gravado;
-//  - POST /api/progress?usuarioId= grava acertos/total. O XP é calculado no servidor e jogar de novo
+//  - GET /api/levels?usa a sessão para devolver os níveis; a lição com desafioFinal = true é onde o resultado é gravado;
+//  - POST /api/progress?usa a sessão para gravar acertos/total. O XP é calculado no servidor e jogar de novo
 //    só atualiza se o resultado melhorar (o servidor confere);
 //  - o link "Voltar" aponta para a tela do nível (niveis/nivel.html?levelId=...).
 //
 // Nada aqui assume usuário 1: sem login, o jogo roda normal, só não salva.
 
 (function () {
-    const usuarioId = localStorage.getItem("userId");
     const ordem = (location.pathname.match(/nivel(\d+)\.html/) || [])[1];
     const levelIdDaUrl = new URLSearchParams(location.search).get("levelId");
 
@@ -26,8 +25,7 @@
     function descobrir() {
         if (!descoberta) {
             descoberta = (async () => {
-                if (!usuarioId) throw new Error("sem-login");
-                const niveis = await buscarJson(`/api/levels?usuarioId=${usuarioId}`);
+                const niveis = await buscarJson("/api/levels");
                 const nivel = niveis.find((n) => String(n.ordem) === ordem);
                 if (!nivel) throw new Error("sem-nivel");
                 const licao = (nivel.licoes || []).find((l) => l.desafioFinal);
@@ -45,7 +43,7 @@
             if (licao.bloqueada) {
                 return { salvo: false, texto: "Conclua todas as lições do nível para registrar seu resultado no desafio final." };
             }
-            const res = await fetch(`/api/progress?usuarioId=${usuarioId}`, {
+            const res = await fetch("/api/progress", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
