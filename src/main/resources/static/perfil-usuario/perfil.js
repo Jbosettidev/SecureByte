@@ -4,9 +4,9 @@
 // O que vem de onde:
 //   /usuarios/me                 -> nome, xpTotal e a chave da foto (avatarChave)
 //   /usuarios/{id}/avatar        -> a imagem da foto (GET), envio (POST) e remoção (DELETE)
-//   /api/progress?usuarioId=     -> lições concluídas e ofensiva (sequência) atual
+//   /api/progress     -> lições concluídas e ofensiva (sequência) atual
 //   /usuarios/{id}/ofensiva      -> maior ofensiva (recorde)
-//   /api/levels?usuarioId=       -> total de lições e nível atual do curso
+//   /api/levels       -> total de lições e nível atual do curso
 //   /usuarios/{id}/medalhas      -> conquistas
 
 const XP_POR_NIVEL = 200;                  // regra assumida: 200 XP por nível (o curso todo vale ~1700 XP; ajuste se precisar)
@@ -280,8 +280,8 @@ async function carregarPerfil() {
     // O resto é independente: se uma chamada falhar, as outras seguem.
     const id = usuario.id;
     const [resumo, niveis, medalhas, ofensiva] = await Promise.allSettled([
-        buscarJson(`/api/progress?usuarioId=${id}`),
-        buscarJson(`/api/levels?usuarioId=${id}`),
+        buscarJson("/api/progress"),
+        buscarJson("/api/levels"),
         buscarJson(`/usuarios/${id}/medalhas`),
         buscarJson(`/usuarios/${id}/ofensiva`),
     ]);

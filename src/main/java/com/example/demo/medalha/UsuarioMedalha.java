@@ -1,6 +1,6 @@
 package com.example.demo.medalha;
 
-import com.example.demo.user.Usuario;
+import com.example.demo.usuario.Usuario;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;

@@ -1,5 +1,5 @@
 // Tela de conquistas: busca medalhas e progresso na API e monta a tela.
-// Usa o mesmo padrão das telas de níveis: userId salvo no localStorage + ?usuarioId= na URL.
+// Identidade e progresso são resolvidos pela sessão autenticada no servidor.
 
 const IMG = "/tela-conquistas/img/";
 
@@ -19,7 +19,6 @@ const VISUAL_POR_CODIGO = {
 const VISUAL_PADRAO = { imagem: "conquistas (4).png", rank: "Prata" };
 const ORDEM_RANK = ["Cobre", "Prata", "Ouro"]; // do menor para o maior
 
-const usuarioId = localStorage.getItem("userId");
 
 const el = {
     resumoMedalhas: document.getElementById("resumo-medalhas"),
@@ -44,7 +43,7 @@ async function buscarJson(url) {
 const api = {
     catalogo: () => buscarJson("/medalhas"),
     medalhasDoUsuario: (id) => buscarJson(`/usuarios/${id}/medalhas`),
-    resumoProgresso: (id) => buscarJson(`/api/progress?usuarioId=${id}`),
+    resumoProgresso: (id) => buscarJson("/api/progress"),
 };
 
 // ---------------------------------------------------------------- tela

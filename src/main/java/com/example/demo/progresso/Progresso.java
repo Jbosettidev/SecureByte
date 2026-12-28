@@ -2,7 +2,7 @@ package com.example.demo.progresso;
 
 import com.example.demo.fase.Fase;
 import com.example.demo.quiz.Quiz;
-import com.example.demo.user.Usuario;
+import com.example.demo.usuario.Usuario;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;

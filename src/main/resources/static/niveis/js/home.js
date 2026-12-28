@@ -4,9 +4,7 @@ let svgEl;
 
 // Usuário logado (salvo no localStorage no login/cadastro). Sem isso o backend
 // assume o usuário 1 e os níveis não desbloqueiam para os outros usuários.
-const usuarioId = localStorage.getItem("userId") || 1;
-
-fetch(`/api/levels?usuarioId=${usuarioId}`)
+fetch("/api/levels")
     .then((res) => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();

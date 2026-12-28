@@ -8,7 +8,7 @@ O projeto tem como objetivo incentivar hábitos mais seguros na internet, aborda
 
 ![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring%20Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)
+![Spring%20Boot](https://img.shields.io/badge/Spring%20Boot-4.x-brightgreen)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
 
 **Projeto acadêmico — Trabalho Integrador**

@@ -1,6 +1,8 @@
 package com.example.demo.medalha;
 
 import lombok.RequiredArgsConstructor;
+import com.example.demo.usuario.UsuarioServices;
+import org.springframework.security.core.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,7 @@ import java.util.List;
 public class MedalhaController {
 
     private final MedalhaServices medalhaServices;
+    private final UsuarioServices usuarioServices;
 
     @GetMapping("/medalhas")
     public ResponseEntity<List<Medalha>> listar() {
@@ -40,20 +43,16 @@ public class MedalhaController {
     }
 
     @GetMapping("/usuarios/{usuarioId}/medalhas")
-    public ResponseEntity<List<UsuarioMedalha>> listarMedalhasDoUsuario(@PathVariable Long usuarioId) {
+    public ResponseEntity<List<UsuarioMedalha>> listarMedalhasDoUsuario(@PathVariable Long usuarioId, Authentication authentication) {
+        usuarioServices.buscarDoUsuario(usuarioId, authentication.getName());
         return ResponseEntity.ok(medalhaServices.listarMedalhasDoUsuario(usuarioId));
     }
 
     @GetMapping("/usuarios/{usuarioId}/medalhas/{medalhaId}")
     public ResponseEntity<UsuarioMedalha> buscarMedalhaDoUsuario(@PathVariable Long usuarioId,
-                                                                 @PathVariable Long medalhaId) {
+                                                                 @PathVariable Long medalhaId, Authentication authentication) {
+        usuarioServices.buscarDoUsuario(usuarioId, authentication.getName());
         return ResponseEntity.ok(medalhaServices.buscarMedalhaDoUsuario(usuarioId, medalhaId));
     }
 
-    @PutMapping("/usuarios/{usuarioId}/medalhas/{medalhaId}")
-    public ResponseEntity<UsuarioMedalha> atualizarProgresso(@PathVariable Long usuarioId,
-                                                             @PathVariable Long medalhaId,
-                                                             @RequestParam Integer progresso) {
-        return ResponseEntity.ok(medalhaServices.atualizarProgresso(usuarioId, medalhaId, progresso));
-    }
 }

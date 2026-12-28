@@ -1,9 +1,9 @@
 package com.example.demo.config;
 
-import com.example.demo.model.Lesson;
-import com.example.demo.model.Level;
-import com.example.demo.repository.LessonRepository;
-import com.example.demo.repository.LevelRepository;
+import com.example.demo.licao.Lesson;
+import com.example.demo.nivel.Level;
+import com.example.demo.licao.LessonRepository;
+import com.example.demo.nivel.LevelRepository;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
